@@ -1,0 +1,28 @@
+.headerContainer{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    margin-bottom: 8px;
+    
+}
+
+.headerTitleContainer{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4;
+}
+
+.headerIcon{
+    width: 40px;
+    height: 40px;
+}
+
+.headerTitle{
+    font-weight: bold;
+    font-size:xx-large ;
+}
+
+.headerSubTitle{
+    color: rgb(156, 155, 155);
+}

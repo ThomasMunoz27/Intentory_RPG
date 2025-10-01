@@ -1,0 +1,128 @@
+
+
+
+.weightContainer{
+    display: flex;
+    flex-direction: column;
+    border: black 1px solid;
+    border-radius: .4rem;
+    width: fit;
+    justify-content: center;
+}
+
+.titleWeightContainer{
+    display: flex;
+    justify-content: space-between;
+    padding: 22px;
+}
+
+.titleWeight{
+    display: flex;
+    justify-content: center;
+    gap: 10px
+}
+
+.textTitle{
+    margin-top: 3px;
+}
+
+.settingsWeightContainer{
+    border: black 1px solid;
+    border-radius: .4rem;
+    height: 35px;
+    width: 35px;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.settingsWeightContainer:hover{
+    background-color: rgb(218, 217, 217);
+    transform: scale(1.02);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+}
+
+.showWeightContainer{
+    display: flex;
+    justify-content: space-between;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.progressBarContainer{
+    padding: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.progressBar {
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	width: 95vw;
+	height: 25px;
+	background: #eee;
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.progressBarContent {
+	height: 100%;
+	width: calc(var(--value) * 1%);
+	border-radius: 8px;
+	transition: width 0.3s ease;
+}
+
+.epigrafe{
+
+    display: flex;
+    justify-content: space-between;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-bottom: 8px;
+}
+
+.epigrafeText{
+    color: rgb(158, 158, 158);
+}
+
+.extraText{
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-bottom: 20px;
+    color: rgb(158, 158, 158);
+
+}
+
+.modalBackdrop{
+    position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	background-color: rgba(0, 0, 0, 0.4); /* fondo negro semitransparente */
+	z-index: 999; /* asegurate de que esté detrás del modal */
+	backdrop-filter: blur(2px); /* desenfoque sutil opcional */
+}
+
+
+.bgDanger { 
+    color: #b91c1c;
+    font-weight: bold;    
+}
+.bgWarning {
+     color: #ca8a04;
+    font-weight: bold;    
+}
+.bgMedium  {
+     color: #ea580c;
+    font-weight: bold;    
+}
+.bgLight   { 
+    color: #16a34a;
+    font-weight: bold;    
+}
