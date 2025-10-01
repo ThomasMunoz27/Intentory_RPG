@@ -76,7 +76,7 @@
 	transition:  0.2s ease, transform 0.1s ease;
 }
 .submitButton:hover {
-	background: #1c1b27; /* azul más oscuro */
+	background: #1c1b27; 
 }
 .submitButton:active {
 	transform: scale(0.97);

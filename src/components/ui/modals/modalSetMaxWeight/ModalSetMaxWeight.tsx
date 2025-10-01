@@ -32,10 +32,10 @@ export const ModalSetMaxWeight = () => {
         <div className={styles.modalSetMaxWeightContainer}>
             <div className={styles.titleModal}>
                 <h3>Configurar Peso Máximo</h3>
-                <X></X>
+                <X onClick={closeModalSetWeight}></X>
             </div>
             <p>Peso Máximo (kg)</p>
-            
+
             <form action="" onSubmit={handleSubmit} className={styles.formContainer} >
                 <input className={styles.inputForm} 
                 onChange={handleChange} 

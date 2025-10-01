@@ -1,0 +1,81 @@
+.addItemContainer{
+    display: flex;
+    flex-direction: column;
+    border: black 1px solid;
+    border-radius: .4rem;
+    width: fit;
+    justify-content: center;
+}
+
+.addItemTitleContainer{
+    display: flex;
+    padding: 22px;
+}
+
+.titleText{
+    margin-top: 3px;
+    margin-left: 3px;
+}
+
+.formContainer{
+    margin: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.inputsGridContainer{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.inputContainer{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+input{
+    padding: 10px 14px;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	font-size: 1rem;
+	transition: border 0.2s ease;
+    
+}
+
+input:focus{
+    border: 1px solid #2563eb; /* azul */
+	outline: none;
+}
+
+.buttonSubmit{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    background: #030213; /* azul elegante */
+	color: #fff;
+	font-weight: 500;
+	border: none;
+	padding: 10px;
+	border-radius: 8px;
+	cursor: pointer;
+	transition:  0.2s ease, transform 0.1s ease;
+}
+
+.buttonSubmit:hover {
+	background: #1c1b27; 
+}
+.buttonSubmit:active {
+	transform: scale(0.97);
+}
+
+@media(max-width: 590px){
+    .inputsGridContainer{
+        display: flex;
+        flex-direction: column;
+    }
+}
