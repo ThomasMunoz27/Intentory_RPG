@@ -21,10 +21,10 @@ export const ModalSetMaxWeight = () => {
     e.preventDefault()
 
     const newWeight = Number(formValues.weight)
-	if (!isNaN(newWeight) && newWeight > 0) {
-		setMaxWeight(newWeight)
-    closeModalSetWeight()
-	}
+    if (!isNaN(newWeight) && newWeight > 0) {
+      setMaxWeight(newWeight)
+      closeModalSetWeight()
+    }
   }
 
   return (
