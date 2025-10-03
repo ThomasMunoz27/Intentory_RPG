@@ -2,12 +2,11 @@ import { Settings, Weight } from 'lucide-react'
 import styles from './Weightseccion.module.css'
 import { useStoreWeight } from '../../../store/useStoreWeight'
 import { useStoreModal } from '../../../store/useStoreModal'
-import { ModalSetMaxWeight } from '../modals/modalSetMaxWeight/ModalSetMaxWeight'
 
 export const Weightseccion = () => {
 
   const {maxWeight, actualWeight} = useStoreWeight()
-  const {modalSetWeight, openModalSetWeight, closeModalSetWeight} = useStoreModal()
+  const {openModalSetWeight } = useStoreModal()
 
   const isOverweight =actualWeight > maxWeight
   const weightPercentage = maxWeight > 0 ? Math.min((actualWeight / maxWeight) * 100, 100) : 0;
@@ -74,13 +73,7 @@ export const Weightseccion = () => {
         <p className={styles.extraText}>Capacidad restante: {Math.max(maxWeight-actualWeight, 0)} kg</p>
       </div>
 
-      {modalSetWeight && (
-        <>
-          <div className={styles.modalBackdrop} onClick={closeModalSetWeight}>
-          </div>
-            <ModalSetMaxWeight></ModalSetMaxWeight>
-        </>
-      )}
+      
 
     </>
   )

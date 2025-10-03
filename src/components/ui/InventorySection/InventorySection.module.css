@@ -1,0 +1,58 @@
+.inventorySectionContainer{
+    display: flex;
+    flex-direction: column;
+    border: #E5E5E5 3px solid;
+    border-radius: 1rem;
+    width: fit;
+    justify-content: center;
+}
+
+.emptyInventoryContainer{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 22px;
+    gap: 1rem;
+}
+
+.emptyPackage{
+    width: 60px;
+    height: 60px;
+    color: rgb(56, 56, 56);
+}
+
+.headerSectionContainer{
+    display: flex;
+    justify-content: space-between;
+    padding: 16px;
+}
+
+.titleSection{
+    display: flex;
+    gap: 8px;
+    
+}
+
+.titleSection h3 {
+    margin-top: 1px;
+}
+
+.totalMoney{
+    display: flex;
+    gap: 8px;
+}
+.totalMoney p{
+    margin-top: 4px;
+}
+
+
+
+.itemsCardsContainer{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+}

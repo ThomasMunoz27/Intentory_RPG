@@ -7,3 +7,7 @@
 body{
   font-family: 'Poppins', sans-serif;
 }
+
+.swal2-actions {
+	gap: 10px; /* espacio entre los botones */
+}

@@ -1,0 +1,77 @@
+.itemCardContainer{
+    display: flex;
+    flex-direction: row;
+    border: #E5E5E5 3px solid;
+    border-radius: 1rem;
+    width: 95%;
+    padding: 8px;
+    justify-content: space-between;
+    height: 100px;
+}
+
+.leftCard{
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+}
+
+.itemTitle{
+    display: flex;
+    gap: 8px;
+}
+
+.multiplyItem{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #ECEEF2;
+    border-radius: .4rem;
+    height: 20px;
+    width: fit-content;
+    padding: 8px;
+
+    font-size: small;
+}
+
+.itemData{
+    display: flex;
+    margin-top: 8px;
+}
+
+.textData{
+    display: flex;
+    gap: 8px;
+    color: #717182;
+}
+
+.rightCard{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px;
+    gap: 8px;
+}
+
+.optionContainer{
+    border: black 1px solid;
+    border-radius: .4rem;
+    height: 35px;
+    width: 35px;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.optionContainer:hover{
+    background-color: rgb(218, 217, 217);
+    transform: scale(1.02);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+}
+
+.trash{
+    color: #FF0033;
+}
+

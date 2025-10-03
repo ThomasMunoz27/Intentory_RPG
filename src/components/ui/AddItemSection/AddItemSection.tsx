@@ -3,8 +3,11 @@ import styles from './AddItemSection.module.css'
 import React, { useState } from 'react'
 import { db } from '../../../db/inventoryDB'
 import Swal from 'sweetalert2'
+import { useStoreWeight } from '../../../store/useStoreWeight'
 
 export const AddItemSection = () => {
+
+    const {updateActualWeight, updateActualMoney, addItem} = useStoreWeight()
 
     const [formValues,  setFormValues]=  useState({
         name:"",
@@ -30,6 +33,10 @@ export const AddItemSection = () => {
             amount: formValues.amount,
             value: formValues.value
         })
+
+        updateActualWeight(formValues.weight * formValues.amount)
+        updateActualMoney(formValues.value * formValues.amount)
+        addItem()
 
         //Aviso  de exito
         Swal.fire({
@@ -59,22 +66,22 @@ export const AddItemSection = () => {
             <div className={styles.inputsGridContainer}>
                 <div className={styles.inputContainer}>
                     <label htmlFor="">Nombre del Objeto</label>
-                    <input onChange={handleChange} type="text" name="name" id=""  placeholder='Ej: Espada larga +1'/>
+                    <input onChange={handleChange} required type="text" name="name" id=""  placeholder='Ej: Espada larga +1' value={formValues.name}/>
                 </div>
 
                 <div className={styles.inputContainer}>
                     <label htmlFor="">Cantidad</label>
-                    <input onChange={handleChange} type="number" name="amount" id="" placeholder='1'/>
+                    <input onChange={handleChange} type="number" name="amount" id="" placeholder='1' value={formValues.amount}/>
                 </div>
 
                 <div className={styles.inputContainer}>
                     <label htmlFor="">Peso (kg)</label>
-                    <input onChange={handleChange} type="number" name="weight" id=""  placeholder='0.0' step="any"/>
+                    <input onChange={handleChange} type="number" name="weight" id=""  placeholder='0.0' step="any" value={formValues.weight}/>
                 </div>
 
                 <div className={styles.inputContainer}>
                     <label htmlFor="">Valor (mo)</label>
-                    <input onChange={handleChange} type="number" name="value" id="" placeholder='0.00' step="any"/>
+                    <input onChange={handleChange} type="number" name="value" id="" placeholder='0.00' step="any" value={formValues.value}/>
                 </div>
             </div>
             <button className={styles.buttonSubmit} type="submit">

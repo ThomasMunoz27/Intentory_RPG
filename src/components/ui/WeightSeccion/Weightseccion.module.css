@@ -4,8 +4,8 @@
 .weightContainer{
     display: flex;
     flex-direction: column;
-    border: black 1px solid;
-    border-radius: .4rem;
+    border: #E5E5E5 3px solid;
+    border-radius: 1rem;
     width: fit;
     justify-content: center;
 }
@@ -98,16 +98,6 @@
 
 }
 
-.modalBackdrop{
-    position: fixed;
-	top: 0;
-	left: 0;
-	width: 100vw;
-	height: 100vh;
-	background-color: rgba(0, 0, 0, 0.4); /* fondo negro semitransparente */
-	z-index: 999; /* asegurate de que esté detrás del modal */
-	backdrop-filter: blur(2px); /* desenfoque sutil opcional */
-}
 
 
 .bgDanger { 

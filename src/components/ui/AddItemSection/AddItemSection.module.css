@@ -1,8 +1,8 @@
 .addItemContainer{
     display: flex;
     flex-direction: column;
-    border: black 1px solid;
-    border-radius: .4rem;
+    border: #E5E5E5 3px solid;
+    border-radius: 1rem;
     width: fit;
     justify-content: center;
 }
@@ -42,7 +42,7 @@ input{
 	border-radius: 8px;
 	font-size: 1rem;
 	transition: border 0.2s ease;
-    
+    background-color: #F3F3F5;
 }
 
 input:focus{
