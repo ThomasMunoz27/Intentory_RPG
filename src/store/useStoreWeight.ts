@@ -1,43 +1,81 @@
 import { create } from "zustand"
+import type { IItem } from "../types/IItem"
+import { persist } from "zustand/middleware"
 
 interface IUseStoreWeight {
     maxWeight: number,
     setMaxWeight: (newMaxWeight: number) => void
 
     actualWeight: number,
-    updateActualWeight:(alterWeight: number) => void
-
+    
     actualMoney: number
-    updateActualMoney: (alterMoney: number) => void
+    
+    updateInventory: (newItem: IItem, oldItem?: IItem) => void
+
+    removeFromInventory: (itemToErase: IItem) => void
 
     cantItems: number
     addItem: () => void
     deleteItem: () => void
+
+
+    updateTrigger: boolean
+    triggerUpdate: () => void
 }
 
 
-export const useStoreWeight = create<IUseStoreWeight>((set) => ({
-    maxWeight: 100,
-    actualWeight: 0,
-    actualMoney: 0,
-    cantItems: 0,
+export const useStoreWeight = create<IUseStoreWeight>()(
+    persist(
+        (set) => ({
+        maxWeight: 100,
+        actualWeight: 0,
+        actualMoney: 0,
+        cantItems: 0,
+        updateTrigger: false,
 
-    setMaxWeight: (newMaxWeight) => set({maxWeight: newMaxWeight}),
+        setMaxWeight: (newMaxWeight) => set({maxWeight: newMaxWeight}),
 
-    updateActualWeight: (alterWeight) =>  set((state) => ({
-        actualWeight: state.actualWeight + alterWeight
-    })),
+        updateInventory: (newItem, oldItem) => {
+        // Calculamos la diferencia
+            const deltaWeight = oldItem 
+                ? (newItem.weight * newItem.amount) - (oldItem.weight * oldItem.amount)
+                : (newItem.weight * newItem.amount);
 
-    updateActualMoney: (alterMoney) => set ((state) => ({
-        actualMoney: state.actualMoney + alterMoney
-    })),
+            const deltaMoney = oldItem
+                ? (newItem.value * newItem.amount) - (oldItem.value * oldItem.amount)
+                : (newItem.value * newItem.amount);
+            
+            set(state => ({
+                actualWeight: state.actualWeight + deltaWeight,
+                actualMoney:  state.actualMoney  + deltaMoney
+            }))
+        },
 
-    addItem: () => set((state) => ({
-        cantItems: state.cantItems + 1
-    })),
+        removeFromInventory: (item) => {
+        const deltaWeight = -(item.weight * item.amount);
+        const deltaMoney  = -(item.value * item.amount);
 
-    deleteItem: () => set((state) => ({
-        cantItems: Math.max(state.cantItems - 1, 0)
-    }))
-})
+        set(state => ({
+            actualWeight: state.actualWeight + deltaWeight,
+            actualMoney:  state.actualMoney + deltaMoney
+        }));
+        },
+
+        addItem: () => set((state) => ({
+            cantItems: state.cantItems + 1
+        })),
+
+        deleteItem: () => set((state) => ({
+            cantItems: Math.max(state.cantItems - 1, 0)
+        })),
+
+
+        triggerUpdate: () => set((state) => ({
+            updateTrigger: !state.updateTrigger
+        }))
+    }),
+    {
+        name: "inventory-storage"
+    }
+    )
 )

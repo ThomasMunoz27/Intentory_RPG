@@ -1,0 +1,56 @@
+.extraInfoContainer{
+    position: fixed;
+	top: 50%;
+	left: 50%; /* ojo, antes estaba en right: 50% */
+	transform: translate(-50%, -50%);
+	background-color: #fff;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+	border-radius: 16px;
+	width: 70vw;
+	padding: 24px;
+	z-index: 1000;
+	animation: fadeInScale 0.3s ease-out;
+	font-family: sans-serif;
+}
+
+@keyframes fadeInScale {
+	from {
+		opacity: 0;
+		transform: translate(-50%, -50%) scale(0.9);
+	}
+	to {
+		opacity: 1;
+		transform: translate(-50%, -50%) scale(1);
+	}
+}
+
+.dataContent{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px;
+}
+
+.titleData{
+    white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	flex: 1;
+}
+
+.textData{
+    padding: 10px 14px;
+	border: 1px solid #ddd;
+    color: #6b6a6a;
+	border-radius: 8px;
+	font-size: 1rem;
+	transition: border 0.2s ease;
+    background-color: #F3F3F5;
+
+    max-height: 650px;
+    overflow-wrap: anywhere;
+    overflow: auto;
+
+    white-space: pre-line;
+}

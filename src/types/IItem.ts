@@ -3,5 +3,6 @@ export interface IItem {
     name: string;
     weight: number;
     amount: number;
-    value: number
+    value: number;
+    extraInfo: string
 }

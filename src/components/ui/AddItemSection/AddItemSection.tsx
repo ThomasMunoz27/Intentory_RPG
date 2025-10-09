@@ -7,16 +7,17 @@ import { useStoreWeight } from '../../../store/useStoreWeight'
 
 export const AddItemSection = () => {
 
-    const {updateActualWeight, updateActualMoney, addItem} = useStoreWeight()
+    const {addItem, updateInventory} = useStoreWeight()
 
     const [formValues,  setFormValues]=  useState({
         name:"",
         amount:1,
         weight: 0.0,
-        value: 0.00
+        value: 0.00,
+        extraInfo: ""
     })
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const {name, value, type} = e.target
 
         setFormValues({...formValues, 
@@ -31,11 +32,11 @@ export const AddItemSection = () => {
             name: formValues.name,
             weight: formValues.weight,
             amount: formValues.amount,
-            value: formValues.value
+            value: formValues.value,
+            extraInfo: formValues.extraInfo
         })
 
-        updateActualWeight(formValues.weight * formValues.amount)
-        updateActualMoney(formValues.value * formValues.amount)
+        updateInventory(formValues)
         addItem()
 
         //Aviso  de exito
@@ -50,7 +51,8 @@ export const AddItemSection = () => {
             name:"",
             amount:1,
             weight: 0.0,
-            value: 0.00
+            value: 0.00,
+            extraInfo: ""
         })
     }
 
@@ -83,6 +85,11 @@ export const AddItemSection = () => {
                     <label htmlFor="">Valor (mo)</label>
                     <input onChange={handleChange} type="number" name="value" id="" placeholder='0.00' step="any" value={formValues.value}/>
                 </div>
+            </div>
+            <div className={styles.textAreaContainer}>
+                <label htmlFor="">Informacion Extra</label>
+                <textarea onChange={handleChange} name="extraInfo" value={formValues.extraInfo} placeholder='Ej: Aplica veneno al cortar. 
+Conseguido en masmorra 1' id=""></textarea>
             </div>
             <button className={styles.buttonSubmit} type="submit">
                 <Plus></Plus>

@@ -18,6 +18,13 @@
 .itemTitle{
     display: flex;
     gap: 8px;
+    
+}
+
+.itemName{
+    max-width: 200px;
+    max-height: 30px;
+    overflow: hidden;
 }
 
 .multiplyItem{
@@ -54,7 +61,7 @@
 }
 
 .optionContainer{
-    border: black 1px solid;
+    border: rgb(179, 177, 177) 3px solid;
     border-radius: .4rem;
     height: 35px;
     width: 35px;
@@ -69,6 +76,10 @@
     transform: scale(1.02);
 	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
     cursor: pointer;
+}
+
+.pergamino{
+    color: #A0641D
 }
 
 .trash{

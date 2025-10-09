@@ -8,15 +8,37 @@ import { useStoreWeight } from '../../../store/useStoreWeight'
 
 export const InventorySection = () => {
 
-    const {actualMoney, cantItems} = useStoreWeight()
+    const {actualMoney, cantItems, actualWeight, updateTrigger} = useStoreWeight()
 
     const [itemsDB, setItemsDB] = useState<IItem[]>([])
+
+    const [search, setSearch] = useState("")
+    const [searchSugestions, setSearchSugestions] = useState<IItem[]>([])
+
+
+    const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const {value} = e.target
+        setSearch(value)
+
+        if(value.trim().length > 0){
+            const filteredItems = itemsDB.filter(item =>
+                item.name.toLocaleLowerCase().includes(value.toLocaleLowerCase())
+            ).slice(0, 10)
+            setSearchSugestions(filteredItems)
+        }else{
+            setSearchSugestions([])
+        }
+    }
+
 
     useEffect(() => {
         db.items.toArray().then(setItemsDB)
 
         console.log(`Oro: ${actualMoney} otro: ${cantItems}`)
-    }, [cantItems])
+    }, [cantItems, actualMoney, actualWeight, updateTrigger])
+
+
+
 
   return (
     <>
@@ -36,16 +58,26 @@ export const InventorySection = () => {
                         </div>
                 </div>
         
-                <div>
-                    aca iria la barra de busqueda
+                <div className={styles.searchBarContainer}>
+                    <input className={styles.searchBar} type="text" placeholder='Busque un item' value={search} onChange={handleSearch} id="" />
                 </div>
                 
-                <div className={styles.itemsCardsContainer}>
+                {search ? 
+                (<div className={styles.itemsCardsContainer}>
+                    {searchSugestions.map(item => (
+                        <ItemCard key={item.id} item={item}></ItemCard>
+                    ))}
+                </div>)
+                :
+
+                (<div className={styles.itemsCardsContainer}>
 
                     {itemsDB.map(item => (
                         <ItemCard key={item.id} item={item}></ItemCard>
                     ))}
-                </div>
+                </div>)}
+
+                
             </>)
 
             :

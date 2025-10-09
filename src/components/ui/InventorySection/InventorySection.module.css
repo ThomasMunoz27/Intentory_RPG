@@ -46,7 +46,17 @@
     margin-top: 4px;
 }
 
+.searchBarContainer{
 
+    display: flex;
+    justify-content: center;
+    
+    
+}
+
+.searchBar{
+    width: 95%;
+}
 
 .itemsCardsContainer{
     display: flex;

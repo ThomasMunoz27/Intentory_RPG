@@ -1,11 +1,12 @@
 import type { FC } from 'react'
 import type { IItem } from '../../../../types/IItem'
 import styles from './ItemCard.module.css'
-import { SquarePen, Trash2 } from 'lucide-react'
+import { ScrollText, SquarePen, Trash2 } from 'lucide-react'
 import Swal from 'sweetalert2'
 import { db } from '../../../../db/inventoryDB'
 import { useStoreWeight } from '../../../../store/useStoreWeight'
 import { useStoreModal } from '../../../../store/useStoreModal'
+import { useStoreItems } from '../../../../store/useStoreItems'
 
 interface IItemCard {
     item: IItem
@@ -13,9 +14,20 @@ interface IItemCard {
 
 export const ItemCard:FC<IItemCard> = ({item}) => {
 
-  const {deleteItem, updateActualMoney, updateActualWeight} = useStoreWeight()
-  const {openModalEditItem} = useStoreModal() 
+  const {deleteItem, removeFromInventory} = useStoreWeight()
+  const {openModalEditItem, openModalExtraInfo} = useStoreModal() 
+  const {setActiveItem} = useStoreItems()
 
+
+  const handleClick = () => {
+    setActiveItem(item)
+    openModalEditItem()
+  }
+
+  const handleExtraInfo = () => {
+    setActiveItem(item)
+    openModalExtraInfo()
+  }
 
   const handleDelete = () => {
     const swalWithBootstrapButtons = Swal.mixin({
@@ -39,8 +51,7 @@ export const ItemCard:FC<IItemCard> = ({item}) => {
         //logica de la app
         await db.items.delete(item.id!)
         deleteItem()
-        updateActualMoney(-1*(item.value*item.amount))
-        updateActualWeight(-1*(item.weight*item.amount))
+        removeFromInventory(item)
 
         swalWithBootstrapButtons.fire({
           title: "Eliminado!",
@@ -68,7 +79,7 @@ export const ItemCard:FC<IItemCard> = ({item}) => {
             <div className={styles.leftCard}>
 
                 <div className={styles.itemTitle}>
-                  <h4>{item.name}</h4>
+                  <h4 className={styles.itemName}>{item.name}</h4>
                   <span className={styles.multiplyItem}>x{item.amount}</span>
                 </div>
 
@@ -91,7 +102,13 @@ export const ItemCard:FC<IItemCard> = ({item}) => {
             </div>
 
             <div className={styles.rightCard}>
-                <div  className={styles.optionContainer} onClick={openModalEditItem}>
+              {item.extraInfo && 
+              (<div  className={styles.optionContainer} onClick={handleExtraInfo}>
+                      <ScrollText className={styles.pergamino}></ScrollText>
+                </div>)
+                }
+                
+                <div  className={styles.optionContainer} onClick={handleClick}>
                       <SquarePen></SquarePen>
                 </div>
                 <div  className={styles.optionContainer} onClick={handleDelete}>

@@ -12,6 +12,12 @@ interface IUseStoreModal{
 
     openModalEditItem: () => void
     closeModalEditItem: () => void
+
+
+    modalExtraInfo: boolean
+
+    openModalExtraInfo: () => void,
+    closeModalExtraInfo: () =>void
 }
 
 export const useStoreModal = create<IUseStoreModal> ((set)=> ({
@@ -24,5 +30,11 @@ export const useStoreModal = create<IUseStoreModal> ((set)=> ({
     modalEditItem:false,
 
     openModalEditItem: () => set({modalEditItem:true}),
-    closeModalEditItem: () => set ({modalEditItem:false})
+    closeModalEditItem: () => set ({modalEditItem:false}),
+
+
+    modalExtraInfo:false,
+
+    openModalExtraInfo: () => set({modalExtraInfo:true}),
+    closeModalExtraInfo: () => set ({modalExtraInfo:false}),
 }))

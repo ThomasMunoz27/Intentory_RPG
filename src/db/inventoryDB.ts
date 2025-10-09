@@ -9,7 +9,7 @@ export class InventoryDB extends Dexie{
     constructor() {
         super("inventoryDB");
         this.version(1).stores({
-            items: "++id,name,weight,amount,value"
+            items: "++id,name,weight,amount,value,extraInfo"
         });
     }
 }
