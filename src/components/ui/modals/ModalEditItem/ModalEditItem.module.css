@@ -122,4 +122,9 @@ textarea:focus{
         display: flex;
         flex-direction: column;
     }
+	.modalEditItemContainer{
+		width: 320px;
+		
+	}
+
 }
