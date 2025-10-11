@@ -10,8 +10,9 @@ export default defineConfig({
     VitePWA({
 			registerType: 'autoUpdate',
 			manifest: {
-				name: 'Mi App PWA',
-				short_name: 'MiApp',
+				name: 'Inventario D&D',
+				short_name: 'Inventory',
+				description: 'Lleva tu inventario de D&D a cualquier lado',
 				start_url: '/',
 				display: 'standalone',
 				background_color: '#ffffff',

@@ -14,7 +14,9 @@ export const useStoreItems = create<IUseStoreItems> ((set) => ({
         name: "",
         weight: 0,
         amount: 0,
-        value: 0
+        value: 0,
+        extraInfo: "",
+        category: "Miscelánea"
         },
     
 
