@@ -1,21 +1,19 @@
 
 .headerContainer{
-    position: relative; /* para poder posicionar el título absoluto */
-	display: flex;
+    display: flex;
 	align-items: center;
-	justify-content: flex-end; /* los botones siempre al final */
+	justify-content: space-between; /* los botones siempre al final */
 	padding: 0 16px;
 	height: 80px; /* altura del header */
+    position: relative; /* para poder posicionar el título absoluto */
 }
 
 .titleContainer{
-    position: absolute; /* posición absoluta para centrar en pantalla */
-	left: 50%;
-	transform: translateX(-50%);
+	
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-    
+    flex: 1;
 }
 
 .buttonsContainer{
@@ -27,6 +25,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    justify-content: center;
 }
 
 .headerIcon{
@@ -71,4 +70,21 @@
 
 .hiddenInput{
     display: none;
+}
+@media (max-width: 960px) {
+	.headerContainer {
+		flex-direction: column;
+		height: auto;
+		padding: 16px;
+	}
+	.titleContainer {
+		margin-bottom: 12px;
+	}
+	.buttonsContainer {
+		width: 100%;
+		justify-content: center;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+	
 }
