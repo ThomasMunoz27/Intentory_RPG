@@ -11,10 +11,22 @@
 
 .leftCard{
     display: flex;
-    flex-direction: column;
+    justify-content: center;
+    
+}
+
+.iconContainer{
+    display: flex;
+    justify-content: center;
+    align-items: center;
     padding: 8px;
 }
 
+.titleContainer{
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+}
 .itemTitle{
     display: flex;
     gap: 8px;
@@ -86,3 +98,44 @@
     color: #FF0033;
 }
 
+.iconArmas {
+	color: #c53030; /* rojo intenso */
+	background-color: #ffe5e5;
+	padding: 8px;
+	border-radius: 8px;
+}
+
+.iconArmaduras {
+	color: #2b6cb0; /* azul acero */
+	background-color: #e3f2fd;
+	padding: 8px;
+	border-radius: 8px;
+}
+
+.iconConsumibles {
+	color: #2f855a; /* verde */
+	background-color: #e6fffa;
+	padding: 8px;
+	border-radius: 8px;
+}
+
+.iconValiosos {
+	color: #d69e2e; /* dorado */
+	background-color: #fff9db;
+	padding: 8px;
+	border-radius: 8px;
+}
+
+.iconHerramientas {
+	color: #6b46c1; /* violeta */
+	background-color: #f5f0ff;
+	padding: 8px;
+	border-radius: 8px;
+}
+
+.iconMiscelanea {
+	color: #4a5568; /* gris neutro */
+	background-color: #edf2f7;
+	padding: 8px;
+	border-radius: 8px;
+}

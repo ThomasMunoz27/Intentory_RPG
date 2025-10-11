@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import { db } from '../../../db/inventoryDB'
 import Swal from 'sweetalert2'
 import { useStoreWeight } from '../../../store/useStoreWeight'
+import { CustomSelect } from '../CustomSelect/CustomSelect'
 
 export const AddItemSection = () => {
 
@@ -14,10 +15,11 @@ export const AddItemSection = () => {
         amount:1,
         weight: 0.0,
         value: 0.00,
-        extraInfo: ""
+        extraInfo: "",
+        category: "Miscelánea"
     })
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement >) => {
         const {name, value, type} = e.target
 
         setFormValues({...formValues, 
@@ -33,7 +35,8 @@ export const AddItemSection = () => {
             weight: formValues.weight,
             amount: formValues.amount,
             value: formValues.value,
-            extraInfo: formValues.extraInfo
+            extraInfo: formValues.extraInfo,
+            category: formValues.category
         })
 
         updateInventory(formValues)
@@ -52,7 +55,8 @@ export const AddItemSection = () => {
             amount:1,
             weight: 0.0,
             value: 0.00,
-            extraInfo: ""
+            extraInfo: "",
+            category: "Miscelánea"
         })
     }
 
@@ -86,6 +90,24 @@ export const AddItemSection = () => {
                     <input onChange={handleChange} type="number" name="value" id="" placeholder='0.00' step="any" value={formValues.value}/>
                 </div>
             </div>
+
+
+            <CustomSelect
+                title='Categoria'
+                name="category"
+                value={formValues.category}
+                onChange={handleChange}
+                options={[
+                    { value: "Miscelánea", label: "Miscelánea" },
+                    { value: "Armas", label: "Armas" },
+                    { value: "Armaduras", label: "Armaduras" },
+                    { value: "Consumibles", label: "Consumibles" },
+                    { value: "Valiosos", label: "Valiosos" },
+                    { value: "Herramientas", label: "Herramientas" },
+	]}
+/>
+
+
             <div className={styles.textAreaContainer}>
                 <label htmlFor="">Informacion Extra</label>
                 <textarea onChange={handleChange} name="extraInfo" value={formValues.extraInfo} placeholder='Ej: Aplica veneno al cortar. 

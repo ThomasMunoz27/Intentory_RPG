@@ -1,0 +1,79 @@
+.selectWrapper {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.label {
+	font-size: 0.9rem;
+	color: #444;
+}
+
+.selectHeader {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	background-color: #f3f3f5;
+	padding: 10px 14px;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	cursor: pointer;
+	transition: border 0.2s ease, background 0.2s ease;
+	font-size: 1rem;
+	user-select: none;
+}
+
+.selectHeader.active {
+	border: 1px solid #2563eb;
+}
+
+.selectHeader:hover {
+	background-color: #f0f0f0;
+}
+
+.arrow {
+	font-size: 0.8rem;
+	color: #444;
+}
+
+.optionsContainer {
+	position: absolute;
+	top: calc(100% + 4px);
+	left: 0;
+	right: 0;
+	background: white;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+	z-index: 20;
+	overflow: hidden;
+	animation: fadeIn 0.1s ease-in-out;
+}
+
+.option {
+	padding: 10px 14px;
+	cursor: pointer;
+	transition: background 0.15s ease;
+	font-size: 1rem;
+}
+
+.option:hover {
+	background: #f0f4ff;
+}
+
+.selected {
+	background: #e7edff;
+	font-weight: 500;
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}

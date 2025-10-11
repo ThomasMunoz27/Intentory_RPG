@@ -7,6 +7,7 @@ import Swal from 'sweetalert2'
 import { db } from '../../../../db/inventoryDB'
 import { useStoreWeight } from '../../../../store/useStoreWeight'
 import { useStoreModal } from '../../../../store/useStoreModal'
+import { CustomSelect } from '../../CustomSelect/CustomSelect'
 
 export const ModalEditItem = () => {
 
@@ -21,10 +22,11 @@ export const ModalEditItem = () => {
         weight: activeItem.weight,
         amount: activeItem.amount,
         value: activeItem.value,
-        extraInfo: activeItem.extraInfo
+        extraInfo: activeItem.extraInfo,
+        category: activeItem.category
     })
 
-        const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
             const {name, value, type} = e.target
     
             setFormValues({...formValues, 
@@ -40,7 +42,8 @@ export const ModalEditItem = () => {
                     weight: formValues.weight,
                     amount: formValues.amount,
                     value: formValues.value,
-                    extraInfo: formValues.extraInfo
+                    extraInfo: formValues.extraInfo,
+                    category: formValues.category
                 })
         
                 updateInventory(formValues, activeItem)
@@ -88,6 +91,21 @@ export const ModalEditItem = () => {
                     <input onChange={handleChange} type="number" name="value" id="" placeholder='0.00' step="any" value={formValues.value}/>
                 </div>
             </div>
+
+            <CustomSelect
+                title='Categoria'
+                name="category"
+                value={formValues.category}
+                onChange={handleChange}
+                options={[
+                    { value: "Miscelánea", label: "Miscelánea" },
+                    { value: "Armas", label: "Armas" },
+                    { value: "Armaduras", label: "Armaduras" },
+                    { value: "Consumibles", label: "Consumibles" },
+                    { value: "Valiosos", label: "Valiosos" },
+                    { value: "Herramientas", label: "Herramientas" },
+            ]}/>
+
             <div className={styles.textAreaContainer}>
                 <label htmlFor="">Informacion Extra</label>
                 <textarea onChange={handleChange} name="extraInfo" value={formValues.extraInfo} placeholder='No se ha añadido informacion extra' id=""></textarea>

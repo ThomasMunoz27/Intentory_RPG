@@ -8,7 +8,9 @@ interface IUseStoreWeight {
 
     actualWeight: number,
     
-    actualMoney: number
+    actualMoney: number,
+
+    resetValues: () => void
     
     updateInventory: (newItem: IItem, oldItem?: IItem) => void
 
@@ -32,6 +34,8 @@ export const useStoreWeight = create<IUseStoreWeight>()(
         actualMoney: 0,
         cantItems: 0,
         updateTrigger: false,
+
+        resetValues: () => set({actualWeight: 0, actualMoney: 0}),
 
         setMaxWeight: (newMaxWeight) => set({maxWeight: newMaxWeight}),
 

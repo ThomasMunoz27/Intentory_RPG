@@ -1,7 +1,7 @@
-import type { FC } from 'react'
+import type { FC, JSX } from 'react'
 import type { IItem } from '../../../../types/IItem'
 import styles from './ItemCard.module.css'
-import { ScrollText, SquarePen, Trash2 } from 'lucide-react'
+import { Beef, Box, Gem, Hammer, ScrollText, Shield, SquarePen, Sword, Trash2 } from 'lucide-react'
 import Swal from 'sweetalert2'
 import { db } from '../../../../db/inventoryDB'
 import { useStoreWeight } from '../../../../store/useStoreWeight'
@@ -18,6 +18,17 @@ export const ItemCard:FC<IItemCard> = ({item}) => {
   const {openModalEditItem, openModalExtraInfo} = useStoreModal() 
   const {setActiveItem} = useStoreItems()
 
+  const categoryStyles: Record<
+	string,
+	{ icon: JSX.Element; className: string }
+> = {
+	Armas: { icon: <Sword />, className: styles.iconArmas },
+	Armaduras: { icon: <Shield />, className: styles.iconArmaduras },
+	Consumibles: { icon: <Beef />, className: styles.iconConsumibles },
+	Valiosos: { icon: <Gem />, className: styles.iconValiosos },
+	Herramientas: { icon: <Hammer />, className: styles.iconHerramientas },
+	Miscelánea: { icon: <Box />, className: styles.iconMiscelanea }
+}
 
   const handleClick = () => {
     setActiveItem(item)
@@ -28,6 +39,12 @@ export const ItemCard:FC<IItemCard> = ({item}) => {
     setActiveItem(item)
     openModalExtraInfo()
   }
+
+  const handleIcon = () => {
+	const category = item.category
+	const { icon, className } = categoryStyles[category] || categoryStyles.Miscelánea
+	return <div className={className}>{icon}</div>
+}
 
   const handleDelete = () => {
     const swalWithBootstrapButtons = Swal.mixin({
@@ -77,27 +94,32 @@ export const ItemCard:FC<IItemCard> = ({item}) => {
     <>
         <div className={styles.itemCardContainer}>
             <div className={styles.leftCard}>
-
-                <div className={styles.itemTitle}>
-                  <h4 className={styles.itemName}>{item.name}</h4>
-                  <span className={styles.multiplyItem}>x{item.amount}</span>
+                <div className={styles.iconContainer}>
+                  {handleIcon()}
                 </div>
+                <div className={styles.titleContainer}>
+                  <div className={styles.itemTitle}>
+                    <h4 className={styles.itemName}>{item.name}</h4>
+                    <span className={styles.multiplyItem}>x{item.amount}</span>
+                  </div>
 
-                <div className={styles.itemData}>
-                    {item.amount == 1 
-                    ? (
-                    <div className={styles.textData}>
-                      <p>Peso: {item.weight} kg</p>
-                      <p> Valor: {item.value} mo</p>
-                    </div>)
-                    : (
-                    <div className={styles.textData}>
-                      <p>Peso: {item.weight * item.amount} kg</p>
-                      <p> Valor: {item.value * item.amount} mo</p>
+                  <div className={styles.itemData}>
+                      {item.amount == 1 
+                      ? (
+                      <div className={styles.textData}>
+                        <p>Peso: {item.weight} kg</p>
+                        <p> Valor: {item.value} mo</p>
+                      </div>)
+                      : (
+                      <div className={styles.textData}>
+                        <p>Peso: {item.weight * item.amount} kg</p>
+                        <p> Valor: {item.value * item.amount} mo</p>
 
-                      <span>•</span>
-                      <p>Unit: {item.weight} kg, {item.value} mo</p>
-                    </div>)}
+                        <span>•</span>
+                        <p>Unit: {item.weight} kg, {item.value} mo</p>
+                      </div>)}
+                  </div>
+
                 </div>
             </div>
 
