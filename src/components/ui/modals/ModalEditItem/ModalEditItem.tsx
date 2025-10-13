@@ -1,7 +1,6 @@
 import { Save, X } from 'lucide-react'
 import styles from './ModalEditItem.module.css'
 import { useState } from 'react'
-import type { IItem } from '../../../../types/IItem'
 import { useStoreItems } from '../../../../store/useStoreItems'
 import Swal from 'sweetalert2'
 import { db } from '../../../../db/inventoryDB'
@@ -16,37 +15,39 @@ export const ModalEditItem = () => {
     const {closeModalEditItem} = useStoreModal()
 
 
-    const [formValues, setFormValues] = useState<IItem>({
+    const [formValues, setFormValues] = useState({
         id: activeItem.id,
         name: activeItem.name,
-        weight: activeItem.weight,
-        amount: activeItem.amount,
-        value: activeItem.value,
+        weight: String(activeItem.weight ?? ""),
+        amount: String(activeItem.amount ?? ""),
+        value: String(activeItem.value ?? ""),
         extraInfo: activeItem.extraInfo,
-        category: activeItem.category
+        category: activeItem.category ?? "Miscelánea"
     })
 
         const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-            const {name, value, type} = e.target
+            const {name, value} = e.target
     
             setFormValues({...formValues, 
-                [name]: type === "number" ? Number(value) : value})
+                [name]: value})
         }
 
             const handleSubmit =  async (e: React.FormEvent) =>  {
                 e.preventDefault()
         
+                const itemCreated = {
+                name: formValues.name,
+                weight: parseFloat(formValues.weight) || 0,
+                amount: parseInt(formValues.amount) || 1,
+                value: parseFloat(formValues.value) || 0,
+                extraInfo: formValues.extraInfo,
+                category: formValues.category
+                }
+                
                 //Guardar enla DB local
-                await db.items.update(activeItem.id!,{
-                    name: formValues.name,
-                    weight: formValues.weight,
-                    amount: formValues.amount,
-                    value: formValues.value,
-                    extraInfo: formValues.extraInfo,
-                    category: formValues.category
-                })
+                await db.items.update(activeItem.id!, itemCreated)
         
-                updateInventory(formValues, activeItem)
+                updateInventory(itemCreated, activeItem)
                 triggerUpdate()
                 
                 closeModalEditItem()

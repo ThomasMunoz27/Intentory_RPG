@@ -12,34 +12,35 @@ export const AddItemSection = () => {
 
     const [formValues,  setFormValues]=  useState({
         name:"",
-        amount:1,
-        weight: 0.0,
-        value: 0.00,
+        amount: "1",
+        weight: "",
+        value: "",
         extraInfo: "",
         category: "Miscelánea"
     })
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement >) => {
-        const {name, value, type} = e.target
+        const {name, value} = e.target
 
         setFormValues({...formValues, 
-            [name]: type === "number" ? Number(value) : value})
+            [name]: value})
     }
 
     const handleSubmit =  async (e: React.FormEvent) =>  {
         e.preventDefault()
 
-        //Guardar enla DB local
-        await db.items.add({
+        const itemCreated = {
             name: formValues.name,
-            weight: formValues.weight,
-            amount: formValues.amount,
-            value: formValues.value,
+            weight: parseFloat(formValues.weight) || 0,
+            amount: parseInt(formValues.amount) || 1,
+            value: parseFloat(formValues.value) || 0,
             extraInfo: formValues.extraInfo,
             category: formValues.category
-        })
+        }
+        //Guardar enla DB local
+        await db.items.add(itemCreated)
 
-        updateInventory(formValues)
+        updateInventory(itemCreated)
         addItem()
 
         //Aviso  de exito
@@ -52,9 +53,9 @@ export const AddItemSection = () => {
         //reseteo de valores
         setFormValues({
             name:"",
-            amount:1,
-            weight: 0.0,
-            value: 0.00,
+            amount: "1",
+            weight: "",
+            value: "",
             extraInfo: "",
             category: "Miscelánea"
         })
