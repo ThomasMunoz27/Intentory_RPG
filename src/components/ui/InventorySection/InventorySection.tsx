@@ -3,9 +3,10 @@ import styles from './InventorySection.module.css'
 import type { IItem } from '../../../types/IItem'
 import { db } from '../../../db/inventoryDB'
 import { ItemCard } from '../cards/ItemCard/ItemCard'
-import { Coins, Funnel, Package } from 'lucide-react'
+import { Coins, Funnel, LayoutGrid, LayoutList, Package } from 'lucide-react'
 import { useStoreWeight } from '../../../store/useStoreWeight'
 import { CustomSelect } from '../CustomSelect/CustomSelect'
+import { MiniItemCard } from '../cards/MiniItemCard/MiniItemCard'
 
 export const InventorySection = () => {
 
@@ -17,6 +18,7 @@ export const InventorySection = () => {
     const [searchSugestions, setSearchSugestions] = useState<IItem[]>([])
 
     const [categorySelected, setCategorySelected] = useState("")
+    const [isGridView, setIsGridView] = useState(false)
     
 
     const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -25,6 +27,10 @@ export const InventorySection = () => {
 
     const handleSelectCategory = (e: React.ChangeEvent<HTMLSelectElement>) => {
         setCategorySelected(e.target.value)
+    }
+
+    const toggleView = () => {
+        setIsGridView(!isGridView)
     }
 
     useEffect(() => {
@@ -62,10 +68,16 @@ export const InventorySection = () => {
         
                             <h3>Inventario</h3>
                         </div>
-        
-                        <div className={styles.totalMoney}>
-                            <Coins></Coins>
-                            <p>{actualMoney} mo</p>
+
+                        <div className={styles.headerRightContainer}>
+                            <div className={styles.totalMoney}>
+                                <Coins></Coins>
+                                <p>{actualMoney} mo</p>
+                            </div>
+
+                            <button onClick={toggleView} className={styles.viewToggleButton} title={isGridView ? "Ver lista" : "Ver Cuadrícula"}>
+                                {isGridView ? <LayoutList /> : <LayoutGrid />}
+                            </button>
                         </div>
                 </div>
         
@@ -94,9 +106,12 @@ export const InventorySection = () => {
                     </div>
                 </div>
 
-                <div className={styles.itemsCardsContainer}>
+                <div className={`${styles.itemsCardsContainer} ${isGridView ? styles.gridView : styles.listView}`}>
                     {searchSugestions.map(item => (
-                        <ItemCard key={item.id} item={item} />
+                        isGridView ?
+                        (<MiniItemCard key={item.id} item={item}/>)
+                        :
+                        (<ItemCard key={item.id} item={item}/>)
                     ))}
                 </div>
 

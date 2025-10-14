@@ -82,8 +82,50 @@
 .itemsCardsContainer{
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    
     align-items: center;
     gap: 8px;
     padding: 8px;
+}
+
+.rightHeaderOptions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.viewToggleButton {
+	background-color: #030213;
+	color: #fff;
+	border: none;
+	padding: 8px;
+	border-radius: .4rem;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.viewToggleButton:hover {
+	background: #1c1b27;
+	transform: scale(1.05);
+}
+
+.itemsCardsContainer.listView {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 8px;
+}
+
+.itemsCardsContainer.gridView {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+	gap: 16px;
+	padding: 12px;
+    width: 100%;
+	box-sizing: border-box;
+    
 }
